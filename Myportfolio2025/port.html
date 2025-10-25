@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepanshu - Portfolio</title>
+    <meta name="description" content="Deepanshu's Portfolio - A passionate programmer and designer with expertise in HTML, CSS, JavaScript, Java, and Python.">
+    <meta name="keywords" content="Deepanshu, Portfolio, Programmer, Designer, Web Developer, HTML, CSS, JavaScript, Java, Python">
+    <meta name="author" content="Deepanshu">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            overflow-x: hidden; /* Prevent horizontal scrolling */
+        }
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease forwards, float 3s ease-in-out infinite;
+            text-align: center;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            animation: slideIn 1s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .animated-text {
+            font-size: 22px;
+            margin-top: 10px;
+            animation: fadeIn 2s ease-in-out infinite alternate, colorChange 5s infinite;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff6b6b; }
+            50% { color: #e05252; }
+            100% { color: #ff6b6b; }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #ff6b6b, #e05252);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #e05252, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .about, .projects, .contact, .skills, .letstalk {
+            text-align: center;
+            padding: 80px 20px; /* Increased padding for better spacing */
+            background: rgba(30, 30, 30, 0.8);
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.5s ease, transform 0.5s ease;
+        }
+
+        .about:hover, .projects:hover, .contact:hover, .skills:hover, .letstalk:hover {
+            background-color: rgba(42, 42, 42, 0.8);
+            transform: scale(1.02);
+        }
+
+        .project-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background: rgba(34, 34, 34, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+		 .education, .internship {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(30, 30, 30, 0.8);
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.5s ease, transform 0.5s ease;
+        }
+
+        .education:hover, .internship:hover {
+            background-color: rgba(42, 42, 42, 0.8);
+            transform: scale(1.02);
+        }
+
+        .education-item, .internship-item {
+            background: rgba(34, 34, 34, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 600px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .education-item:hover, .internship-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .education-item h3, .internship-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .education-item p, .internship-item p {
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        .education-item .duration, .internship-item .duration {
+            font-size: 14px;
+            color: #ff6b6b;
+            margin-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .education-item, .internship-item {
+                width: 90%;
+            }
+        }
+        /* Dark/Light Mode Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle input {
+            display: none;
+        }
+
+        .theme-toggle label {
+            cursor: pointer;
+            background: #ff6b6b;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle label i {
+            font-size: 20px;
+            color: white;
+        }
+
+        /* Light Mode Styles */
+        body.light-mode {
+            background-color: #f4f4f4;
+            color: #121212;
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        body.light-mode .nav-links a {
+            color: #121212;
+        }
+
+        body.light-mode .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        body.light-mode .about, .projects, .contact, .skills, .letstalk {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        body.light-mode .project-card {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        body.light-mode .contact input, .contact textarea {
+            background: #e0e0e0;
+            color: #121212;
+        }
+
+        /* Interactive Skills Chart */
+        .skills-chart {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* AI Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot button {
+            background: #ff6b6b;
+            padding: 10px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot button i {
+            font-size: 20px;
+            color: white;
+        }
+
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            background: rgba(30, 30, 30, 0.9);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-window.active {
+            display: block;
+        }
+
+        .chatbot-window .messages {
+            height: 200px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .chatbot-window .messages .message {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .chatbot-window input {
+            width: 100%;
+            padding: 5px;
+            border-radius: 5px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+            margin: auto;
+        }
+
+        .contact input, .contact textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+
+        .contact button {
+            background: #ff6b6b;
+            padding: 10px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact button:hover {
+            background: #e05252;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .image-box {
+            padding-top: 80px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+
+        .skills {
+            background: rgba(30, 30, 30, 0.8);
+        }
+
+        .skill {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 5px;
+            transition: transform 0.3s;
+        }
+
+        .skill:hover {
+            transform: scale(1.1);
+        }
+
+        footer p {
+            margin-bottom: 20px;
+        }
+
+       /* Remove or comment out this CSS */
+			footer div {
+			padding: 10px;
+			background: rgba(0, 0, 0, 0.8);
+			border-radius: 5px;
+		}
+
+		body.light-mode footer div {
+			background: rgba(245, 245, 245, 0.8);
+		}
+
+       .footer-icon {
+			margin: 0 10px; /* Add spacing between icons */
+			transition: transform 0.2s ease;
+		}
+
+		.footer-icon:active {
+			transform: scale(0.9);
+		}
+
+        /* Morph Transition */
+        .morph {
+            transition: all 0.5s ease;
+        }
+
+        .morph:hover {
+            border-radius: 20px;
+            transform: scale(1.02);
+        }
+
+        /* Color Transitions */
+        @keyframes colorChange {
+            0% { background-color: #1e1e1e; }
+            50% { background-color: #2a2a2a; }
+            100% { background-color: #1e1e1e; }
+        }
+
+        .color-transition {
+            animation: colorChange 5s infinite;
+        }
+
+        /* Extreme Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .rotate-animation {
+            animation: rotate 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px #ff6b6b; }
+            50% { box-shadow: 0 0 20px #ff6b6b; }
+            100% { box-shadow: 0 0 10px #ff6b6b; }
+        }
+
+        .glow-animation {
+            animation: glow 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .animated-text {
+                font-size: 18px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                background: rgba(0, 0, 0, 0.8);
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                display: none;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .project-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .project-card {
+                width: 90%;
+            }
+
+            .contact form {
+                width: 90%;
+            }
+        }
+
+        /* New Animations for Headings */
+        .section-heading {
+            font-size: 36px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .section-heading.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+        }
+
+        .section-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#home" class="">
+                <img src="dss.png" class="logo-icon pulse-animation" alt="PF.">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#internship">Internship</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#letstalk">Let's Talk</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="theme-toggle">
+        <input type="checkbox" id="theme-toggle">
+        <label for="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </label>
+    </div>
+
+    <section id="home" class="hero">
+        <video autoplay muted loop class="background-video">
+            <source src="loop.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="highlight">Deepanshu</span></h1>
+            <div class="animated-text">A Programmer & Designer</div>
+            <a href="resume.pdf" class="btn" download>Download CV</a>
+            <div class="image-box">
+                <img src="dee.jpg" alt="Description of Image">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about morph color-transition">
+        <h2 class="section-heading">About Me</h2>
+        <div class="section-content">
+            <p>I'm Deepanshu, a passionate programmer and designer who loves building interactive websites and applications.</p>
+            <p>With expertise in HTML, CSS, JavaScript, Java, and Python, I create stunning and functional user experiences.</p>
+            <p>I enjoy solving complex problems and continuously learning new technologies to enhance my skills.</p>
+            <p>My goal is to develop applications that not only meet user needs but also provide an enjoyable experience.</p>
+        </div>
+    </section>
+
+    <section id="education" class="education morph color-transition">
+        <h2 class="section-heading">Education</h2>
+        <div class="section-content">
+            <div class="education-item">
+                <h3>Bachelor of computer Applications(BCA)</h3>
+                <p>Amity University, Jaipur, Rajasthan, India</p>
+                <p class="duration">2022 - 2025</p>
+            </div>
+            <div class="education-item">
+                <h3>High School (12th Grade)</h3>
+                <p>Shanti Gyan International Boarding School, Dwarka, New delhi, India</p>
+                <p class="duration">2019 - 2021</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="internship" class="internship morph color-transition">
+        <h2 class="section-heading">Internship</h2>
+        <div class="section-content">
+            <div class="internship-item">
+                <h3>Web Development Intern (Hybrid)</h3>
+                <p>Software Technology Parks Of India (STPI), Jaipur, India</p>
+                <p class="duration">July 2023 - August 2023</p>
+                <p>Worked on front-end development using HTML, CSS, and JavaScript. Collaborated with the team to build responsive websites.</p>
+            </div>
+            <div class="internship-item">
+                <h3>Python Intern (Remote)</h3>
+                <p>Codsoft, kolkata, India</p>
+                <p class="duration">July 2024 - Aug 2024</p>
+                <p>During my internship at Codsoft, I had the opportunity to work on various projects that enhanced my skills in backend development using Python and Django.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects morph color-transition">
+        <h2 class="section-heading">My Projects</h2>
+        <div class="section-content">
+            <div class="project-container">
+                <div class="project-card glow-animation">
+                    <h3>Portfolio Website</h3>
+                    <p>A beautifully designed portfolio showcasing my work and skills.</p>
+                    <img src="po.jpg" style="width:100%; border-radius: 5px;">
+                </div>
+                <div class="project-card glow-animation">
+                    <h3>To-Do List App</h3>
+                    <p>An interactive to-do list to manage daily tasks efficiently.</p>
+                    <img src="t.jpg" style="width:100%; border-radius: 5px;">
+                </div>
+                <div class="project-card glow-animation">
+                    <h3>Rock Paper Scissors Game</h3>
+                    <p>A fun game built with Python to challenge AI.</p>
+                    <img src="r.jpg" style="width:100%; border-radius: 5px;">
+                </div>
+                <div class="project-card glow-animation">
+                    <h3>Contact Book</h3>
+                    <p>A web application to manage and store contact information.</p>
+                    <img src="c.jpg" style="width:100%; border-radius: 5px;">
+                </div>
+                <div class="project-card glow-animation">
+                    <h3>Budget Management Web Application</h3>
+                    <p>A tool to help users track their expenses and manage their budget effectively.</p>
+                    <img src="b.jpg" style="width:100%; border-radius: 5px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills morph color-transition">
+        <h2 class="section-heading">My Skills</h2>
+        <div class="section-content">
+            <canvas id="skillsChart" class="skills-chart"></canvas>
+        </div>
+    </section>
+
+    <section id="letstalk" class="letstalk morph color-transition">
+        <h2 class="section-heading">Let's Talk</h2>
+        <div class="section-content">
+            <p>If you have any questions, ideas, or want to discuss a project, feel free to reach out! I'm always open to new opportunities and collaborations.</p>
+            <p>Whether you're looking for a developer to bring your vision to life or just want to chat about the latest trends in technology, I'm here to connect.</p>
+            <p>What inspires you? What challenges are you facing in your projects? Let's explore how we can work together to create something amazing!</p>
+            <p>Don't hesitate to drop me a message, and let's start a conversation!</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact morph color-transition">
+        <h2 class="section-heading">Contact Me</h2>
+        <div class="section-content">
+            <form action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="5b485ba9-f7c9-4df9-b31a-adef84c158a2">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="glow-animation">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+  <footer>
+    <p>&copy; 2025 Deepanshu. All rights reserved.</p>
+    <a href="https://www.instagram.com/deepanshu_goel163?igsh=ZHUxbDZpNWNmdXV2" target="_blank" class="footer-icon">
+        <i class="fa-brands fa-instagram" style="font-size: 30px; color: #E1306C;"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/deepanshu-goel-898534269?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="footer-icon">
+        <i class="fa-brands fa-linkedin" style="font-size: 30px; color: #0077B5;"></i>
+    </a>
+    <a href="https://github.com/Deepanshu134-tech" target="_blank" class="footer-icon">
+        <i class="fa-brands fa-github" style="font-size: 30px; color: #ffffff;"></i>
+    </a>
+</footer>
+
+   <div class="chatbot">
+        <button onclick="toggleChatbot()">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="messages" id="chatbotMessages">
+                <div class="message">Hi! How can I assist you today?</div>
+            </div>
+            <input type="text" id="chatbotInput" placeholder="Type your message...">
+        </div>
+    </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <script>
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('change', () => {
+            document.body.classList.toggle('light-mode');
+        });
+
+        // Interactive Skills Chart
+        const skillsChart = new Chart(document.getElementById('skillsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['HTML', 'CSS', 'JavaScript', 'Java', 'Python', 'React', 'Node.js', 'Git', 'C', 'C++', 'Bootstrap'],
+                datasets: [{
+                    label: 'Skill Level',
+                    data: [90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40],
+                    backgroundColor: '#ff6b6b',
+                    borderColor: '#e05252',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // AI Chatbot
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            chatbotWindow.classList.toggle('active');
+        }
+
+        const chatbotInput = document.getElementById('chatbotInput');
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const message = chatbotInput.value;
+                const messagesDiv = document.getElementById('chatbotMessages');
+                messagesDiv.innerHTML += `<div class="message">You: ${message}</div>`;
+                chatbotInput.value = '';
+
+                // AI response based on user input
+                let aiResponse = getAIResponse(message);
+                setTimeout(() => {
+                    messagesDiv.innerHTML += `<div class="message">AI: ${aiResponse}</div>`;
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 1000);
+            }
+        });
+
+        function getAIResponse(message) {
+            const lowerCaseMessage = message.toLowerCase();
+
+            if (lowerCaseMessage.includes("hello") || lowerCaseMessage.includes("hi")) {
+                return "Hello! How can I assist you today?";
+            } else if (lowerCaseMessage.includes("how are you")) {
+                return "I'm just a chatbot, but I'm here to help you! How can I assist you?";
+            } else if (lowerCaseMessage.includes("project")) {
+                return "You can check out my projects in the 'Projects' section. Let me know if you have any specific questions!";
+            } else if (lowerCaseMessage.includes("skill")) {
+                return "I have skills in HTML, CSS, JavaScript, Java, Python, and more. Check out the 'Skills' section for details!";
+            } else if (lowerCaseMessage.includes("contact")) {
+                return "You can reach out to me via the 'Contact' section. Feel free to send me a message!";
+            } else if (lowerCaseMessage.includes("thank")) {
+                return "You're welcome! Let me know if you need anything else.";
+            } else if (lowerCaseMessage.includes("bye")) {
+                return "Goodbye! Have a great day!";
+            } else {
+                return "I'm just a simple chatbot. How can I assist you further?";
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedText = document.querySelector('.animated-text');
+            const texts = ["A Programmer", "A Designer", "A Developer"];
+            let index = 0;
+            setInterval(() => {
+                animatedText.textContent = texts[index];
+                index = (index + 1) % texts.length;
+            }, 2000);
+
+            // Add hover effect to project cards
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'scale(1.1)';
+                    card.style.boxShadow = '0 8px 20px rgba(255, 107, 107, 0.6)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'scale(1)';
+                    card.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.3)';
+                });
+            });
+
+            // Add hover effect to skills
+            const skills = document.querySelectorAll('.skill');
+            skills.forEach(skill => {
+                skill.addEventListener('mouseenter', () => {
+                    skill.style.transform = 'scale(1.2)';
+                });
+                skill.addEventListener('mouseleave', () => {
+                    skill.style.transform = 'scale(1)';
+                });
+            });
+
+            // Scroll animations for headings and content
+            const sections = document.querySelectorAll('section');
+            const options = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const heading = entry.target.querySelector('.section-heading');
+                        const content = entry.target.querySelector('.section-content');
+                        if (heading) heading.classList.add('visible');
+                        if (content) content.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
